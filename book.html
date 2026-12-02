@@ -154,18 +154,42 @@
         </form>
     </div>
 
-    <script>
-        function sendWhatsApp() {
+    
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-            let name = document.getElementById("name").value;
-            let phone = document.getElementById("phone").value;
-            let pickup = document.getElementById("pickup").value;
-            let destination = document.getElementById("destination").value;
-            let datetime = document.getElementById("datetime").value;
-            let customers = document.getElementById("customers").value;
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPaxGfvKJ0icfXnQxk4ZYqxBn7OJ2qLrc",
+    authDomain: "shree-swami-samarth-tour.firebaseapp.com",
+    projectId: "shree-swami-samarth-tour",
+    storageBucket: "shree-swami-samarth-tour.firebasestorage.app",
+    messagingSenderId: "1078275550999",
+    appId: "1:1078275550999:web:9739cbb4b8fa22b1dd5152"
+  };
 
-            let message =
-                `*Booking Request*
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.sendWhatsApp = async function () {
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const pickup = document.getElementById("pickup").value.trim();
+    const destination = document.getElementById("destination").value.trim();
+    const datetime = document.getElementById("datetime").value;
+    const customers = document.getElementById("customers").value;
+
+    if (!name || !phone || !customers) {
+      alert("Please fill Name, Phone Number and Customers.");
+      return;
+    }
+
+    const message = `*Booking Request*
 
 Name: ${name}
 Phone: ${phone}
@@ -174,13 +198,32 @@ Destination: ${destination}
 Date & Time: ${datetime}
 No. of Customers: ${customers}`;
 
-            let whatsappURL =
-                "https://wa.me/919561455754?text=" +
-                encodeURIComponent(message);
+    try {
+      await addDoc(collection(db, "bookings"), {
+        customerName: name,
+        phone: phone,
+        pickup: pickup,
+        destination: destination,
+        datetime: datetime,
+        customers: customers,
+        status: "Pending",
+        createdAt: serverTimestamp()
+      });
 
-            window.open(whatsappURL, "_blank");
-        }
-    </script>
+      alert("Booking saved successfully!");
+
+      const whatsappURL =
+        "https://wa.me/919561455754?text=" +
+        encodeURIComponent(message);
+
+      window.location.href = whatsappURL;
+
+    } catch (error) {
+      console.error("Booking error:", error);
+      alert("Booking could not be saved. Please try again.");
+    }
+  };
+</script>
 
 </body>
 
