@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Shree Swami Samarth Tour</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 950px;
+      margin: auto;
+    }
+    .panel {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px #ddd;
+    }
+    h2 { color: #8b4513; }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      box-sizing: border-box;
+    }
+    button {
+      padding: 10px 15px;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 5px;
+      background: #8b4513;
+      color: white;
+    }
+    .reject { background: #c62828; }
+    .logout { background: #555; }
+    .booking {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 12px 0;
+      background: #fff;
+    }
+    #dashboard { display: none; }
+    #message { color: #b00020; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>Shree Swami Samarth Tour</h2>
+  <h3>Admin Dashboard</h3>
+
+  <div class="panel" id="loginBox">
+    <h3>Admin Login</h3>
+    <input type="email" id="email" placeholder="Admin Email">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <p id="message"></p>
+  </div>
+
+  <div id="dashboard">
+    <div class="panel">
+      <h3>All Customer Bookings</h3>
+      <button id="refreshBtn">Refresh Bookings</button>
+      <button class="logout" id="logoutBtn">Logout</button>
+      <p id="count"></p>
+      <div id="bookings">Loading...</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {
+  getFirestore, collection, getDocs, doc, updateDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBPaxGfvKJ0icfXnQxk4ZYqxBn7OJ2qLrc",
+  authDomain: "shree-swami-samarth-tour.firebaseapp.com",
+  projectId: "shree-swami-samarth-tour",
+  storageBucket: "shree-swami-samarth-tour.firebasestorage.app",
+  messagingSenderId: "1078275550999",
+  appId: "1:1078275550999:web:9739cbb4b8fa22b1dd5152"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const bookingsDiv = document.getElementById("bookings");
+
+document.getElementById("loginBtn").onclick = async () => {
+  message.textContent = "";
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("password").value
+    );
+  } catch (error) {
+    message.textContent = "Login failed. Please check Email and Password.";
+  }
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user && user.uid === "nmKO9kxB9wdEqtYsZqCsmrhSNL93") {
+    loginBox.style.display = "none";
+    dashboard.style.display = "block";
+    await loadBookings();
+  } else {
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+    if (user) {
+      await signOut(auth);
+      message.textContent = "You are not an authorized Admin.";
+    }
+  }
+});
+
+async function loadBookings() {
+  bookingsDiv.textContent = "Loading...";
+  try {
+    const snapshot = await getDocs(collection(db, "bookings"));
+    document.getElementById("count").textContent =
+      "Total Bookings: " + snapshot.size;
+
+    if (snapshot.empty) {
+      bookingsDiv.textContent = "No bookings found.";
+      return;
+    }
+
+    bookingsDiv.innerHTML = "";
+
+    snapshot.forEach((item) => {
+      const b = item.data();
+      const card = document.createElement("div");
+      card.className = "booking";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Name: " + (b.customerName || "") +
+        " | Phone: " + (b.phone || "") +
+        " | Pickup: " + (b.pickup || "") +
+        " | Destination: " + (b.destination || "") +
+        " | Date & Time: " + (b.datetime || "") +
+        " | Customers: " + (b.customers || "") +
+        " | Status: " + (b.status || "Pending");
+      card.appendChild(details);
+
+      if (b.status === "Pending") {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.textContent = "Confirm";
+        confirmBtn.onclick = () => changeStatus(item.id, "Confirmed");
+
+        const rejectBtn = document.createElement("button");
+        rejectBtn.textContent = "Reject";
+        rejectBtn.className = "reject";
+        rejectBtn.onclick = () => changeStatus(item.id, "Rejected");
+
+        card.appendChild(confirmBtn);
+        card.appendChild(rejectBtn);
+      }
+
+      bookingsDiv.appendChild(card);
+    });
+  } catch (error) {
+    console.error(error);
+    bookingsDiv.textContent =
+      "Could not load bookings. Please check your Admin login and Firestore Rules.";
+  }
+}
+
+async function changeStatus(id, status) {
+  try {
+    await updateDoc(doc(db, "bookings", id), { status });
+    alert("Booking status updated: " + status);
+    await loadBookings();
+  } catch (error) {
+    alert("Status update failed. Please login again.");
+    console.error(error);
+  }
+}
+
+document.getElementById("refreshBtn").onclick = loadBookings;
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+
+</script>
+</body>
+</html>
