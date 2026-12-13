@@ -78,14 +78,14 @@ nav {
 }
 
 nav a {
-    margin: 8px;
-    padding: 10px;
+    color: var(--white);
     text-decoration: none;
     font-weight: 600;
-    font-size: 20px;
-    font-display: block;
-    color: #fdfdfd;
-    animation: navopt 5s ease;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent);
 }
 
 @keyframes navopt {
@@ -128,10 +128,10 @@ nav a:hover {
     padding: 20px;
     margin: auto;
     color: #fdfdfd;
-    background-color: #787777;
+    background-color: var(--primary);
     border: white groove;
-    border-radius: 20px;
-    box-shadow: 12px 12px 13px rgba(231, 228, 228, 0.502);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .container img {
@@ -172,23 +172,20 @@ nav a:hover {
 }
 
 button {
-    padding: 15px;
-    font-size: 23px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    border: 2px gray solid;
-    border-radius: 60px;
-    box-shadow: 7px 7px 5px rgb(46, 46, 46);
+    background-color: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--accent);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
     transition: all 0.3s ease;
-    animation: zoomBg 4s ease;
 }
 
 button:hover {
-    transform: scale(1.03);
-    cursor: pointer;
-    background-color: rgb(127, 127, 127);
-    color: #fdfdfd;
-    border: 2px white solid;
+    background-color: var(--accent);
+    color: var(--primary);
+    transform: translateY(-2px);
 }
 
 @keyframes zoomBg {
@@ -230,8 +227,8 @@ section {
     margin-bottom: auto;
     margin-left: auto;
     margin-right: auto;
-    background-color: #787777;
-    color: #fdfdfd;
+    background-color: var(--surface);
+    color: var(--text);
     border: white groove;
     border-radius: 20px;
     box-shadow: 10px 10px 10px rgba(231, 228, 228, 0.717);
@@ -251,6 +248,8 @@ section {
     flex-direction: row;
     justify-content: space-evenly;
     width: 60%;
+    background-color: var(--secondary);
+    color: var(--white);
 }
 
 li {
@@ -269,8 +268,8 @@ li {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #787777;
-    color: #fdfdfd;
+    background-color: var(--surface);
+    color: var(--text);
     border: white groove;
     border-radius: 25px;
     box-shadow: 10px 10px 10px rgba(231, 228, 228, 0.717);
@@ -288,19 +287,30 @@ li {
     grid-gap: 15px;
     padding: 8px;
     width: 100%;
+    border-radius: 12px;
 }
 
 .c1 img {
     height: 220px;
-    width: 360px;
-    margin: 15px;
-    border-radius: 20px;
+    width: 100%;
+    max-width: 360px;
+    margin: 15px auto;
+    border-radius: 12px;
+    object-fit: cover;
 }
 
 .c2 {
     display: flex;
     flex-direction: column;
     align-items: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s ease;
+}
+
+.c2:hover {
+    transform: translateY(-5px);
 }
 
 .c2 p {
@@ -317,6 +327,8 @@ li {
     flex-direction: row;
     width: 95%;
     margin: 15px;
+    background-color: var(--primary);
+    color: var(--white);
 }
 
 .type {
@@ -332,7 +344,8 @@ li {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #32323295;
+    background-color: var(--surface);
+    color: var(--text);
     border-radius: 15px;
 }
 
@@ -375,6 +388,8 @@ li {
     margin-bottom: auto;
     margin-left: auto;
     margin-right: auto;
+    background-color: var(--primary);
+    color: var(--white);
     border: white groove;
     border-radius: 25px;
     box-shadow: 10px 10px 10px rgba(231, 228, 228, 0.717);
@@ -461,8 +476,8 @@ h2 {
 
 
 .footer {
-    background-color: #222;
-    color: white;
+    background-color: var(--secondary);
+    color: var(--white);
     text-align: center;
     padding: 30px 15px;
     margin-top: 20px;
@@ -500,12 +515,20 @@ h2 {
 
 .book-btn {
     display: inline-block;
-    padding: 10px 25px;
-    background-color: #your-button-color;
-    color: white;
+    padding: 12px 25px;
+    background-color: var(--accent);
+    color: var(--primary);
     text-decoration: none;
-    border-radius: 5px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
 }
 
 @media screen and (max-width: 576px) {
@@ -724,4 +747,34 @@ h2 {
         text-align: center;
         word-spacing: 5px;
     }
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent);
+    margin-top: 10px;
+}
+
+.destiny h2,
+.s4 h2,
+.features h2 {
+    color: var(--white);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
