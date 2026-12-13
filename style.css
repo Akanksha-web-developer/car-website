@@ -4,6 +4,16 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #10243A;
+    --secondary: #1B3553;
+    --accent: #D4AF62;
+    --background: #F5F7FA;
+    --surface: #FFFFFF;
+    --text: #263445;
+    --white: #FFFFFF;
+}
+
 html {
     scroll-behavior: smooth;
     overflow-x: hidden;
@@ -11,8 +21,8 @@ html {
 
 body {
     background: linear-gradient(to bottom, #323232 0%, #3F3F3F 40%, #1C1C1C 150%), linear-gradient(to top, rgba(255, 255, 255, 0.40) 0%, rgba(0, 0, 0, 0.25) 200%);
-    background-blend-mode: multiply;
-    color: #fdfdfd;
+    background: var(--background);
+    color: var(--text);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -30,7 +40,7 @@ a, p, li, address button {
 nav {
     position: fixed;
     width: 100%;
-    background-color: grey;
+    background-color: var(--primary);
     justify-content: space-between;
     height: 60px;
     padding: 8px;
