@@ -657,8 +657,11 @@ h2 {
     .features {
         flex-direction: column;
         width: 100%;
-        align-items: center;
-        margin-left: 60px;
+        align-items: flex-start;
+        margin-left: 0;
+        background-color: transparent;
+        color: var(--text);
+        padding: 15px;
     }
 
     .c1 {
@@ -678,6 +681,8 @@ h2 {
         flex-direction: column;
         justify-content: left;
         gap: 20px;
+        background-color: transparent;
+        color: var(--text);
     }
 
     .type {
