@@ -48,6 +48,7 @@ nav {
     left: 0;
     top: 0;
     z-index: 1000;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
 }
 
 .navigate {
@@ -747,6 +748,52 @@ h2 {
         text-align: center;
         word-spacing: 5px;
     }
+
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .c1 {
+        grid-template-columns: 1fr;
+    }
+
+    .c1 img {
+        width: 100%;
+        max-width: 100%;
+        margin: 10px 0;
+    }
+
+    .c2 p {
+        font-size: 18px;
+    }
+
+    button,
+    .book-btn {
+        margin: 8px 5px;
+        max-width: 100%;
+    }
+
+    nav a {
+        padding: 10px;
+        display: inline-block;
+    }
+
+    .s2,
+    .cars,
+    .destiny,
+    .temple,
+    .s4 {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
 }
 
 h1, h2, h3 {
@@ -777,4 +824,10 @@ h2::after {
 img {
     max-width: 100%;
     height: auto;
+}
+
+button:focus,
+.book-btn:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
