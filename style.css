@@ -249,7 +249,6 @@ section {
     flex-direction: row;
     justify-content: space-evenly;
     width: 60%;
-    background-color: var(--white);
     color: var(--text);
 }
 
