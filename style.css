@@ -693,8 +693,9 @@ h2 {
         width: 100%;
         max-width: 300px;
         margin-bottom: 30px;
-        background-color: #787777;
-        box-shadow: 8px 8px 8px rgba(231, 228, 228, 0.717);
+        background-color: var(--surface);
+        color: var(--text);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
     }
 
     .temple img {
@@ -793,6 +794,10 @@ h2 {
         padding: 25px 15px;
     }
 
+    .destiny h2 {
+    color: var(--primary);
+    }
+
     h1 {
         font-size: 28px;
     }
@@ -822,9 +827,12 @@ h2::after {
 }
 
 .destiny h2,
-.s4 h2,
-.features h2 {
+.s4 h2 {
     color: var(--white);
+}
+
+.features h2 {
+    color: var(--primary);
 }
 
 img {
