@@ -332,6 +332,11 @@ li {
     color: var(--text);
 }
 
+.destiny2 {
+    justify-content: center;
+    align-items: flex-start;
+}
+
 .type {
     display: block;
     margin: auto;
