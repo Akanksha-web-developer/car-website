@@ -249,8 +249,8 @@ section {
     flex-direction: row;
     justify-content: space-evenly;
     width: 60%;
-    background-color: var(--secondary);
-    color: var(--white);
+    background-color: var(--white);
+    color: var(--text);
 }
 
 li {
@@ -328,8 +328,8 @@ li {
     flex-direction: row;
     width: 95%;
     margin: 15px;
-    background-color: var(--primary);
-    color: var(--white);
+    background-color: var(--white);
+    color: var(--text);
 }
 
 .type {
