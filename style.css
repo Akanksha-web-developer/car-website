@@ -117,6 +117,10 @@ a:focus-visible {
 }
 
 /* ---------- Main navigation ---------- */
+
+ 
+/* ---------- Premium Main Navigation ---------- */
+
 header {
     position: relative;
     z-index: 1000;
@@ -131,18 +135,24 @@ nav {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 68px;
-    padding: 8px 28px;
-    background: var(--primary);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+    min-height: 76px;
+    padding: 10px 4%;
+    background: linear-gradient(135deg, #10243A, #1B3553);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.navimage {
+    display: flex;
+    align-items: center;
 }
 
 .navimage img {
-    width: 70px;
-    height: 45px;
+    width: 78px;
+    height: 58px;
     margin-left: 0;
-    border-radius: 8px;
     object-fit: contain;
+    border: 1px solid #D4AF62;
+    border-radius: 8px;
     animation: swami 1.2s ease;
 }
 
@@ -150,27 +160,45 @@ nav {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 22px;
+    gap: clamp(18px, 3vw, 38px);
+    margin-left: auto;
 }
 
 .navigate a {
+    position: relative;
     display: inline-block;
     padding: 8px 0;
-    color: var(--white);
+    color: #FFFFFF;
+    font-size: 16px;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
-    transition: color 0.25s ease;
+    transition: color 0.3s ease;
+}
+
+.navigate a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #D4AF62;
+    transition: width 0.3s ease;
 }
 
 .navigate a:hover {
-    color: var(--accent);
+    color: #D4AF62;
+}
+
+.navigate a:hover::after {
+    width: 100%;
 }
 
 .menu-icon {
     display: none;
-    color: var(--white);
-    font-size: 30px;
+    color: #FFFFFF;
+    font-size: 28px;
     line-height: 1;
     cursor: pointer;
 }
@@ -185,6 +213,66 @@ nav {
         opacity: 1;
     }
 }
+
+/* Tablet */
+@media (max-width: 900px) {
+    .navigate {
+        gap: 16px;
+    }
+
+    .navigate a {
+        font-size: 14px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    nav {
+        min-height: 68px;
+        padding: 8px 5%;
+    }
+
+    .navimage img {
+        width: 68px;
+        height: 50px;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .navigate {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 5%;
+        width: 210px;
+        margin: 0;
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: #10243A;
+        border: 1px solid #D4AF62;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .navigate.active {
+        display: flex;
+    }
+
+    .navigate a {
+        padding: 12px 10px;
+        font-size: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .navigate a:last-child {
+        border-bottom: none;
+    }
+}
+
 
 /* ---------- Home / hero ---------- */
 .s1 {
